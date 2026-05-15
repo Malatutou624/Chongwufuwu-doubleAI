@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+
+    <title> Recharge</title>
+    <meta name="keywords" content="">
+    <meta name="description" content="">
+
+    <link rel="shortcut icon" href="favicon.ico">
+
+    <link rel="stylesheet" href="/static/webSite/css/swiper-bundle.min.css">
+    <link crossorigin="anonymous" href="https://cdn.bootcdn.net/ajax/libs/twitter-bootstrap/5.3.0-alpha3/css/bootstrap.min.css"
+          integrity="sha384-KK94CHFLLe+nY2dmCWGMq91rCGa5gtU4mk92HdvYe+M/SXH301p5ILy+dN9+nJOZ" rel="stylesheet">
+    <link href="/static/webSite/css/vendor.css" rel="stylesheet" type="text/css">
+    <link href="/static/webSite/style.css" rel="stylesheet" type="text/css">
+    <script src="/static/DemoBootStrap/js/vue.js"></script>
+    <link href="/static/hAdmin/css/plugins/sweetalert/sweetalert.css" rel="stylesheet">
+    <link href="/static/hAdmin/css/font-awesome.css?v=4.4.0" rel="stylesheet">
+    <link href="/static/hAdmin/css/plugins/toastr/toastr.min.css" rel="stylesheet">
+    <link href="https://unpkg.com/element-ui/lib/theme-chalk/index.css" rel="stylesheet">
+
+    <style>
+        .addList {
+            padding: 10px 30px 10px 30px;
+            height: 90px;
+            margin-top: 3px;
+        }
+
+        /* ===== Beautified Navigation Bar ===== */
+        header {
+            background: #fff !important;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        /* Logo Area */
+        header .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        header .logo-img {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        header .logo-img:hover {
+            transform: scale(1.05);
+        }
+
+        /* Platform Title */
+        header .platform-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--bs-secondary);
+            line-height: 1.2;
+        }
+
+        /* Navigation Menu */
+        header .navbar-nav {
+            gap: 4px;
+        }
+
+        header .nav-item {
+            position: relative;
+        }
+
+        header .nav-link {
+            color: #555 !important;
+            font-size: 0.88rem;
+            font-weight: 500;
+            padding: 10px 14px !important;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        header .nav-link:hover {
+            color: var(--bs-primary) !important;
+            background: rgba(107, 178, 82, 0.08);
+        }
+
+        /* Active Navigation Item */
+        header .nav-item.active .nav-link {
+            color: var(--bs-primary) !important;
+            background: rgba(107, 178, 82, 0.12);
+            font-weight: 600;
+        }
+
+        /* AI Pet Health Special Style */
+        header .nav-item.ai-health .nav-link {
+            background: linear-gradient(135deg, var(--bs-primary), #5a9a45);
+            color: #fff !important;
+            font-weight: 600;
+            box-shadow: 0 3px 10px rgba(107, 178, 82, 0.3);
+            transition: all 0.3s ease;
+        }
+        header .nav-item.ai-health .nav-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(107, 178, 82, 0.4);
+            background: linear-gradient(135deg, #5a9a45, var(--bs-primary));
+            color: #fff !important;
+        }
+
+        /* User Avatar Area */
+        header .user-nav-link {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            padding: 6px 12px !important;
+            border-radius: 25px;
+        }
+        header .user-nav-link:hover {
+            background: var(--bs-primary) !important;
+            border-color: var(--bs-primary) !important;
+            color: #fff !important;
+        }
+        header .user-nav-link .user-avatar {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid rgba(255,255,255,0.5);
+        }
+        header .user-nav-link .user-icon {
+            width: 28px;
+            height: 28px;
+            background: var(--bs-secondary);
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+        }
+        header .user-nav-link .username {
+            max-width: 80px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        /* Search Bar */
+        header .search-bar {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 25px;
+            padding: 8px 16px;
+            transition: all 0.3s ease;
+        }
+        header .search-bar:hover,
+        header .search-bar:focus-within {
+            border-color: var(--bs-primary);
+            box-shadow: 0 0 0 3px rgba(107, 178, 82, 0.15);
+        }
+        header .search-bar-content {
+            color: var(--bs-secondary);
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        /* Mobile Toggle Button */
+        header .navbar-toggler {
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            padding: 8px 12px;
+        }
+        header .navbar-toggler:focus {
+            box-shadow: 0 0 0 3px rgba(107, 178, 82, 0.2);
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 991px) {
+            header .nav-link {
+                padding: 12px 16px !important;
+                border-radius: 8px;
+            }
+            header .user-nav-link {
+                border-radius: 8px;
+                margin-top: 4px;
+            }
+        }
+
+        /* Navigation Hover Effect Line */
+        header .nav-item::after {
+            content: '';
+            position: absolute;
+            bottom: 4px;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--bs-primary);
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+        header .nav-item:hover::after {
+            width: 60%;
+        }
+        header .nav-item.ai-health::after {
+            display: none;
+        }
+    </style>
+</head>
+
+<body class="gray-bg">
+ <div id="app">
+
+     <div class="preloader-wrapper">
+         <div class="preloader">
+         </div>
+     </div>
+
+
+     <header v-if="role !== '1'">
+         <div class="container-fluid">
+             <div class="row py-2">
+
+                 <!-- Logo Area -->
+                 <div class="col-6 col-md-3 col-lg-2 d-flex align-items-center">
+                     <a href="/web/userindex" class="logo-area">
+                         <img alt="logo" class="logo-img" src="/static/webSite/images/logo.png">
+                         <span class="platform-title d-none d-md-block">Pet Service Platform</span>
+                     </a>
+                     <button aria-controls="offcanvasNavbar" class="navbar-toggler ms-auto d-lg-none" data-bs-target="#offcanvasNavbar"
+                             data-bs-toggle="offcanvas" type="button">
+                         <svg height="24" viewBox="0 0 24 24" width="24">
+                             <use xlink:href="#menu"></use>
+                         </svg>
+                     </button>
+                 </div>
+
+                 <!-- Search Bar -->
+                 <div class="col-md-2 d-none d-md-block">
+                     <div class="search-bar h-100 d-flex align-items-center justify-content-center">
+                         <span class="search-bar-content">
+                             <i class="fa fa-paw me-1"></i> Pet Services
+                         </span>
+                     </div>
+                 </div>
+
+                 <!-- Navigation Menu -->
+                 <div class="col-md-7 col-lg-8">
+                     <ul class="navbar-nav list-unstyled d-flex flex-row gap-1 gap-lg-2 justify-content-end align-items-center mb-0">
+                         <li class="nav-item">
+                             <a class="nav-link" href="/web/userindex">
+                                 <i class="fa fa-home"></i>
+                                 <span>Home</span>
+                             </a>
+                         </li>
+                         <li class="nav-item">
+                             <a class="nav-link" href="/web/userproductlist">
+                                 <i class="fa fa-list"></i>
+                                 <span>Pet Services</span>
+                             </a>
+                         </li>
+                         <li class="nav-item">
+                             <a class="nav-link" href="/web/usercart">
+                                 <i class="fa fa-shopping-cart"></i>
+                                 <span>Cart</span>
+                             </a>
+                         </li>
+                         <li class="nav-item">
+                             <a class="nav-link" href="/web/usercontact">
+                                 <i class="fa fa-envelope"></i>
+                                 <span>Contact</span>
+                             </a>
+                         </li>
+                         <li class="nav-item">
+                             <a class="nav-link" href="/web/userblog">
+                                 <i class="fa fa-bullhorn"></i>
+                                 <span>News</span>
+                             </a>
+                         </li>
+                         <li class="nav-item active">
+                             <a class="nav-link" href="/web/chongzhi">
+                                 <i class="fa fa-credit-card"></i>
+                                 <span>Recharge</span>
+                             </a>
+                         </li>
+                         <li class="nav-item ai-health">
+                             <a class="nav-link" href="/web/aipet">
+                                 <i class="fa fa-robot"></i>
+                                 <span>AI Pet Health</span>
+                             </a>
+                         </li>
+                         <li class="nav-item">
+                             <a class="nav-link user-nav-link" href="/web/personal">
+                                 <i class="fa fa-user"></i>
+                                 <span>Account</span>
+                             </a>
+                         </li>
+                     </ul>
+                 </div>
+
+             </div>
+         </div>
+     </header>
+     <el-card class="box-card">
+     <el-tabs stretch v-model="activeName" @tab-click="handleClick">
+         <el-button type="danger" @click="handleChongzhi">Apply for Recharge</el-button>
+
+         <el-tab-pane label="My Recharge Records" v-if="role !== '1'" name="second">
+             <el-table
+                     :data="likeList"
+                     style="width: 100%"
+                     v-loading="loading">
+                 <el-table-column
+                         align="center"
+                         label="ID"
+                         prop="id"
+                 >
+                 </el-table-column>
+
+                 <el-table-column
+                         align="center"
+                         label="Amount"
+                         prop="money"
+                 >
+                 </el-table-column>
+
+                 <el-table-column
+                         align="center"
+                         label="Create Time"
+                         prop="createtime">
+                 </el-table-column>
+      <el-table-column
+                         align="center"
+                         label="Audit Status"
+                         prop="auditstatus">
+                 </el-table-column>
+      <el-table-column
+                         align="center"
+                         label="Audit Notes"
+                         prop="cause">
+                 </el-table-column>
+
+
+             </el-table>
+         </el-tab-pane>
+
+     </el-tabs>
+     </el-card>
+     <el-dialog :title="title" :visible.sync="chongzhiopen" width="50%">
+         <el-form :model="form" :rules="rules" label-width="80px" ref="form">
+
+
+             <el-form-item label="Amount">
+                 <el-input type="text" v-model="form.money"></el-input>
+             </el-form-item>
+
+
+
+             <el-form-item>
+                 <el-button @click="submitEdit" type="primary">Save</el-button>
+                 <el-button @click="chongzhiopen = false">Cancel</el-button>
+             </el-form-item>
+         </el-form>
+     </el-dialog>
+
+
+ </div>
+ <script src="/static/webSite/js/jquery-1.11.0.min.js"></script>
+ <script src="/static/hAdmin/js/plugins/sweetalert/sweetalert.min.js"></script>
+
+ <script src="/static/webSite/js/swiper-bundle.js"></script>
+ <script crossorigin="anonymous"
+         integrity="sha384-ENjdO4Dr2bkBIFxQpeoTz1HIcje39Wm4jDKdf19U8gI4ddQ3GYNS7NTKfAdVQSZe"
+ <script src="/static/webSite/js/plugins.js"></script>
+ <script src="/static/webSite/js/script.js"></script>
+ <script src="/static/hAdmin/js/plugins/toastr/toastr.min.js"></script>
+ <script src="/static/js/GloJs.js"></script>
+ <script src="https://unpkg.com/element-ui/lib/index.js"></script>
+
+ <script>
+
+     new Vue({
+         el: "#app",
+         data() {
+             return {
+                 baseUrl: gloRequestUrl,
+
+                 likeList: [],
+                 fileList: [],
+                 fileStr: [],
+                 userInfo: {},
+                 total: 0,
+                 searchKey: "",
+                 activeName: "second",
+                 loading: true,
+                 userId: localStorage.getItem("userId"),
+                 role: localStorage.getItem("role"),
+                 form: {},
+                 chongzhiopen: false,
+                 openMsg: false,
+                 openDetail: false,
+                 queryParams: {
+                     pageSize: 3,
+                     pageNum: 1,
+                 },
+                 title: "",
+                 rules: {
+                     title: [
+                         {required: true, message: 'Please enter', trigger: 'blur'},
+
+                     ],
+
+                 }
+             }
+         },
+         methods: {
+             handleResetQuery() {
+                 this.queryParams = {
+                     pageSize: 3,
+                     pageNum: 1,
+                 }
+                 this.getList()
+             },
+
+             handleClick(tab){
+                 let that = this
+                 console.log(tab.$props.name)
+                     that.getmoneyList()
+
+             },
+
+             submitEdit() {
+                 let that = this
+                 this.$refs['form'].validate((valid) => {
+                     if (valid) {
+                         if (that.fileStr && that.fileStr.length > 0) {
+                             that.form.img = that.fileStr.join(",")
+                         }
+                         that.form.userid = that.userId
+                         $.ajax({
+                             url: that.baseUrl + "/tmoney",
+                             type: "POST",
+                             data: JSON.stringify(that.form),
+                             contentType: "application/json",
+                             // headers: { 'Content-Type': 'application/json;charset=utf-8' },
+                             success: function (data) {
+                                 that.open = false
+                                 if (data.code === 200) {
+                                     toastr.success(data.msg, 'Notice')
+that.chongzhiopen = false
+                                     that.getmoneyList()
+                                 } else {
+
+                                     toastr.error(data.msg, 'Notice')
+                                 }
+                                 that.getList()
+                             },
+                             error: function () {
+                                 alert("Server error! Network error!")
+                             }
+                         })
+                     }
+                 })
+             },
+             // Get recharge list
+             getmoneyList() {
+                 let that = this;
+                 that.loading = true
+                 $.ajax({
+                     url: that.baseUrl + "/tmoney",
+                     type: "GET",
+                     data: {
+                         pageNum:1,
+                         pageSize:999,
+                         userid:that.userId
+                     },
+                     success: function (data) {
+                         if (data.code !== 500) {
+                             that.loading = false
+                             that.likeList = data.list
+                             that.total = data.total
+                         }
+                     },
+                     error: function () {
+                         windowsAuto(500, "Server error! Network error!")
+                     }
+                 });
+             },
+
+             reset() {
+                 this.form = {}
+                 this.fileStr = []
+                 this.fileList = []
+             },
+
+             handleChongzhi(){
+               this.chongzhiopen = true
+             },
+             handleEditUserInfo() {
+                 let that = this
+                 that.form = that.userInfo
+                 that.open = true
+                 that.title = "Edit"
+             },
+             handleEdit(row) {
+                 let that = this
+                 that.form = row
+                 that.openMsg = true
+                 that.title = "Reply"
+             },
+
+
+             removeElement(arr, elem) {
+                 return arr.filter(item => item !== elem);
+             },
+             handleRemove(file, fileList) {
+                 this.fileStr = this.removeElement(this.fileStr, file.response.msg)
+             },
+
+             beforeRemove(file, fileList) {
+                 return this.$confirm(`Are you sure to remove ${file.name}?`);
+             },
+             handleFileSuccess(res) {
+                 let that = this
+                 that.fileStr.push(res.msg)
+             },
+             handleLogout(){
+                 let that = this
+                 $.ajax({
+                     url: that.baseUrl + "/admin/logout",
+                     type: "get",
+                     data: {
+
+                     },
+                     success: function (data) {
+
+                         localStorage.removeItem("userId")
+                         window.location.href = that.baseUrl + "/login"
+
+
+                     },
+                     error: function () {
+                         alert("Server error! Network error!")
+                     }
+                 })
+             }
+         },
+         watch: {},
+         mounted() {
+             let that = this;
+
+             that.getmoneyList()
+
+         }
+     })
+
+ </script>
+</body>
+
+</html>

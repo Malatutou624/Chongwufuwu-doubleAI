@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="renderer" content="webkit">
+
+  <title>Pet Service Booking Platform</title>
+
+  <meta name="keywords" content="">
+  <meta name="description" content="">
+
+  <!--[if lt IE 9]>
+  <meta http-equiv="refresh" content="0;ie.html"/>
+  <![endif]-->
+  <script src="../static/DemoBootStrap/js/vue.js"></script>
+  <link href="/static/hAdmin/css/bootstrap.min.css?v=3.3.6" rel="stylesheet">
+  <link href="/static/hAdmin/css/font-awesome.min.css?v=4.4.0" rel="stylesheet">
+  <link href="/static/hAdmin/css/animate.css" rel="stylesheet">
+  <link href="/static/hAdmin/css/style.css?v=4.1.0" rel="stylesheet">
+  <style>
+    /* ===== Admin Sidebar Beautification ===== */
+
+    /* Sidebar Background */
+    .navbar-static-side {
+      background: linear-gradient(180deg, #1b2e1b 0%, #243524 40%, #1b2e1b 100%) !important;
+      border-right: 1px solid rgba(107, 178, 82, 0.15) !important;
+    }
+
+    /* Sidebar Logo / Brand Header */
+    .nav-header {
+      background: linear-gradient(135deg, #6BB252 0%, #4a8a35 100%) !important;
+      padding: 18px 20px !important;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .nav-header a {
+      color: #fff !important;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+    .nav-header .font-bold {
+      text-shadow: 0 1px 3px rgba(0,0,0,0.2);
+    }
+    .logo-element {
+      background: linear-gradient(135deg, #6BB252 0%, #4a8a35 100%) !important;
+      color: #fff !important;
+      font-weight: 700 !important;
+      font-size: 18px !important;
+    }
+
+    /* Section Labels */
+    .hidden-folded.padder.m-t.m-b-sm.text-muted.text-xs {
+      color: rgba(107, 178, 82, 0.7) !important;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      font-size: 11px !important;
+      padding-left: 25px;
+      margin-top: 18px !important;
+      margin-bottom: 8px !important;
+    }
+
+    /* Divider Lines */
+    .line.dk {
+      border-top: 1px solid rgba(107, 178, 82, 0.15) !important;
+      margin: 5px 15px !important;
+    }
+
+    /* Nav Items */
+    .nav > li > a {
+      color: rgba(255, 255, 255, 0.8) !important;
+      font-weight: 500;
+      font-size: 14px;
+      padding: 13px 20px 13px 25px !important;
+      border-left: 3px solid transparent !important;
+      transition: all 0.25s ease;
+      border-radius: 0;
+    }
+    .nav > li > a:hover {
+      color: #fff !important;
+      background: rgba(107, 178, 82, 0.18) !important;
+      border-left-color: #6BB252 !important;
+    }
+    .nav > li > a .fa {
+      color: rgba(107, 178, 82, 0.8);
+      width: 20px;
+      text-align: center;
+      margin-right: 10px;
+      font-size: 15px;
+      transition: color 0.25s ease;
+    }
+    .nav > li > a:hover .fa {
+      color: #6BB252;
+    }
+    .nav > li.active > a {
+      color: #fff !important;
+      background: linear-gradient(90deg, rgba(107, 178, 82, 0.25) 0%, rgba(107, 178, 82, 0.08) 100%) !important;
+      border-left: 3px solid #6BB252 !important;
+    }
+    .nav > li.active > a .fa {
+      color: #6BB252;
+    }
+
+    /* Arrow Icons */
+    .nav > li > a .arrow {
+      color: rgba(255,255,255,0.4) !important;
+      transition: transform 0.3s ease;
+    }
+
+    /* Second Level (Sub-menu) */
+    .nav.nav-second-level {
+      background: rgba(0, 0, 0, 0.3) !important;
+    }
+    .nav-second-level li a,
+    .nav.nav-second-level > li > a,
+    .navbar-default .nav-second-level li a {
+      color: #e8e8e8 !important;
+      font-size: 13px !important;
+      font-weight: 500 !important;
+      padding: 11px 20px 11px 60px !important;
+      border-left: none !important;
+      transition: all 0.25s ease;
+    }
+    .nav-second-level li a:hover,
+    .nav.nav-second-level > li > a:hover {
+      color: #ffffff !important;
+      background: rgba(107, 178, 82, 0.4) !important;
+      padding-left: 65px !important;
+    }
+    .nav-second-level li.active a,
+    .nav.nav-second-level > li.active > a {
+      color: #ffffff !important;
+      background: rgba(107, 178, 82, 0.45) !important;
+      font-weight: 600 !important;
+      border-left: 3px solid #6BB252 !important;
+      padding-left: 57px !important;
+    }
+
+    /* Mini Navbar (collapsed sidebar) */
+    body.mini-navbar .nav-header {
+      background: linear-gradient(135deg, #6BB252 0%, #4a8a35 100%) !important;
+    }
+    body.mini-navbar .navbar-static-side {
+      background: #1b2e1b !important;
+    }
+
+    /* Close Button */
+    .nav-close {
+      color: rgba(255,255,255,0.5) !important;
+      z-index: 10;
+    }
+    .nav-close:hover {
+      color: #fff !important;
+    }
+
+    /* ===== Top Navigation Bar ===== */
+    .navbar-static-top {
+      background: #fff !important;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.06) !important;
+      border-bottom: 2px solid #6BB252 !important;
+    }
+    .navbar-static-top h3 {
+      color: #333 !important;
+      font-weight: 600 !important;
+      font-size: 18px !important;
+    }
+    .navbar-minimalize {
+      background: linear-gradient(135deg, #6BB252 0%, #4a8a35 100%) !important;
+      border: none !important;
+      color: #fff !important;
+      border-radius: 8px !important;
+      width: 38px !important;
+      height: 38px !important;
+      text-align: center;
+      line-height: 38px !important;
+      padding: 0 !important;
+      box-shadow: 0 2px 8px rgba(107, 178, 82, 0.3);
+      transition: all 0.3s ease;
+    }
+    .navbar-minimalize:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 12px rgba(107, 178, 82, 0.4);
+    }
+    .btn-danger {
+      background: linear-gradient(135deg, #f56c6c 0%, #e04040 100%) !important;
+      border: none !important;
+      border-radius: 8px !important;
+      padding: 8px 24px !important;
+      font-weight: 600 !important;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 8px rgba(245, 108, 108, 0.3);
+    }
+    .btn-danger:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(245, 108, 108, 0.4);
+    }
+
+    /* Page Wrapper */
+    #page-wrapper {
+      background: #f0f3f4 !important;
+    }
+
+    /* Iframe Content */
+    #J_iframe {
+      border: none !important;
+    }
+  </style>
+</head>
+
+<body class="fixed-sidebar full-height-layout gray-bg"  style="overflow:hidden">
+<div id="wrapper">
+  <span id="gloUrl" style="display: none"></span>
+  <!--Left Navigation Start-->
+  <nav class="navbar-default navbar-static-side" role="navigation" style="touch-action: none;">
+    <div class="nav-close"><i class="fa fa-times-circle"></i>
+    </div>
+    <div class="sidebar-collapse">
+      <ul class="nav" id="side-menu">
+        <li class="nav-header">
+          <div class="dropdown profile-element">
+            <a data-toggle="dropdown" class="dropdown-toggle J_menuItem" href="/web/welcome">
+                                <span class="clear">
+                                    <span class="block m-t-xs" style="font-size:17px;">
+                                        <strong class="font-bold">Pet Service Booking Platform</strong>
+                                    </span>
+                                </span>
+            </a>
+          </div>
+          <div class="logo-element">E
+          </div>
+        </li>
+        <li class="hidden-folded padder m-t m-b-sm text-muted text-xs">
+          <span class="ng-scope">Personal</span>
+        </li>
+        <li>
+          <a class="J_menuItem" href="/web/personal">
+            <i class="fa fa-tv"></i>
+            <span class="nav-label">Personal Center</span>
+          </a>
+        </li>
+
+
+        <li class="line dk adminFun"></li>
+        <li class="hidden-folded padder m-t m-b-sm text-muted text-xs adminFun">
+          <span class="ng-scope">Information</span>
+        </li>
+        <li class="adminFun">
+
+          <a href="#">
+            <i class="fa  fa-users"></i>
+            <span class="nav-label">User Management</span>
+            <span class="fa arrow"></span>
+          </a>
+          <ul class="nav nav-second-level">
+            <li><a class="J_menuItem" href="/web/user">User Management</a></li>
+          </ul>
+        </li>
+        <li class="adminFun">
+
+          <a href="#">
+            <i class="fa  fa-bank"></i>
+            <span class="nav-label">Pet Service Provider Management</span>
+            <span class="fa arrow"></span>
+          </a>
+          <ul class="nav nav-second-level">
+            <li><a class="J_menuItem" href="/web/company">Pet Service Provider Management</a></li>
+          </ul>
+        </li>
+        <li class="adminFun">
+
+          <a href="#">
+            <i class="fa  fa-bank"></i>
+            <span class="nav-label">Recharge Review</span>
+            <span class="fa arrow"></span>
+          </a>
+          <ul class="nav nav-second-level">
+            <li><a class="J_menuItem" href="/web/tmoney">Recharge Management</a></li>
+          </ul>
+        </li>
+
+
+
+        <li class="line dk userUnDo"></li>
+        <li class="hidden-folded padder m-t m-b-sm text-muted text-xs userUnDo">
+          <span class="ng-scope">Pet Services</span>
+        </li>
+        <li class="userUnDo">
+
+          <a href="#">
+            <i class="fa  fa-tags"></i>
+            <span class="nav-label">Pet Service Category Management</span>
+            <span class="fa arrow"></span>
+          </a>
+          <ul class="nav nav-second-level">
+            <li><a class="J_menuItem" href="/web/producttype">Pet Service Category Management</a></li>
+          </ul>
+        </li>
+        <li class="userUnDo">
+
+          <a href="#">
+            <i class="fa  fa-bars"></i>
+            <span class="nav-label">Pet Service Management</span>
+            <span class="fa arrow"></span>
+          </a>
+          <ul class="nav nav-second-level">
+            <li><a class="J_menuItem" href="/web/product">Pet Service Management</a></li>
+          </ul>
+        </li>
+        <li class="line dk "></li>
+        <li class="hidden-folded padder m-t m-b-sm text-muted text-xs ">
+          <span class="ng-scope">Business</span>
+        </li>
+
+        <li class="">
+
+          <a href="#">
+            <i class="fa  fa-book"></i>
+            <span class="nav-label">Order Management</span>
+            <span class="fa arrow"></span>
+          </a>
+          <ul class="nav nav-second-level">
+            <li><a class="J_menuItem" href="/web/order">Order Management</a></li>
+          </ul>
+        </li>
+        <li class="adminFun">
+          <a href="#">
+            <i class="fa  fa-book"></i>
+            <span class="nav-label">Message Management</span>
+            <span class="fa arrow"></span>
+          </a>
+          <ul class="nav nav-second-level">
+            <li><a class="J_menuItem" href="/web/message">Message Management</a></li>
+          </ul>
+        </li>
+        <li class="line dk userUnDo"></li>
+        <li class="hidden-folded padder m-t m-b-sm text-muted text-xs userUnDo">
+          <span class="ng-scope">System</span>
+        </li>
+        <li class="adminFun">
+
+          <a href="#">
+            <i class="fa  fa-tags"></i>
+            <span class="nav-label">Activity Type Management</span>
+            <span class="fa arrow"></span>
+          </a>
+          <ul class="nav nav-second-level">
+            <li><a class="J_menuItem" href="/web/type">Activity Type Management</a></li>
+          </ul>
+        </li>
+        <li class="userUnDo">
+
+          <a href="#">
+            <i class="fa  fa-bullhorn"></i>
+            <span class="nav-label">Activity Announcements</span>
+            <span class="fa arrow"></span>
+          </a>
+          <ul class="nav nav-second-level">
+            <li><a class="J_menuItem" href="/web/notice">Activity Announcements</a></li>
+          </ul>
+        </li>
+
+        <li class="line dk adminFun"></li>
+        <li class="hidden-folded padder m-t m-b-sm text-muted text-xs adminFun">
+          <span class="ng-scope">Visualization</span>
+        </li>
+        <li class="adminFun">
+
+          <a href="#">
+            <i class="fa fa fa-edit"></i>
+            <span class="nav-label">Visualization</span>
+            <span class="fa arrow"></span>
+          </a>
+          <ul class="nav nav-second-level">
+            <li><a target="_blank" href="/web/sta">Visualization</a></li>
+          </ul>
+        </li>
+
+
+      </ul>
+    </div>
+  </nav>
+  <!--Left Navigation End-->
+  <!--Right Section Start-->
+  <div id="page-wrapper" class="gray-bg dashbard-1">
+    <div class="row border-bottom">
+      <nav class="navbar navbar-static-top" role="navigation" style="margin-bottom: 0">
+        <div class="navbar-header"><a class="navbar-minimalize minimalize-styl-2 btn btn-success " href="#"><i
+                class="fa fa-bars"></i> </a>
+
+          <div class="form-group" style="margin-top: 20px">
+            <h3 id="rightTitle">Pet Service Booking Platform</h3>
+          </div>
+
+        </div>
+        <div class="text-right" style="margin-top: 10px;margin-right: 50px">
+          <button class="btn btn-danger" id="logout">Logout</button>
+
+        </div>
+      </nav>
+    </div>
+    <div class="row J_mainContent" id="content-main">
+      <iframe id="J_iframe" width="100%" height="100%" src="/web/welcome" frameborder="0"
+              seamless></iframe>
+    </div>
+  </div>
+  <!--Right Section End-->
+</div>
+
+<!-- Global JS -->
+<script src="/static/hAdmin/js/jquery.min.js?v=2.1.4"></script>
+<script src="/static/hAdmin/js/bootstrap.min.js?v=3.3.6"></script>
+<script src="/static/hAdmin/js/plugins/metisMenu/jquery.metisMenu.js"></script>
+<script src="/static/hAdmin/js/plugins/slimscroll/jquery.slimscroll.min.js"></script>
+<script src="/static/hAdmin/js/plugins/layer/layer.min.js"></script>
+
+<!-- Custom JS -->
+<script src="/static/hAdmin/js/hAdmin.js?v=4.1.0"></script>
+<script type="text/javascript" src="/static/hAdmin/js/index.js"></script>
+<script src="/static/js/GloJs.js"></script>
+<!-- Third-Party Plugins -->
+<script src="/static/hAdmin/js/plugins/pace/pace.min.js"></script>
+<script>
+
+  $(function (){
+    let Glo_BaseUrl = $("#gloUrl").attr("gloUValue")
+    let Glo_user = localStorage.getItem("userId")
+    let role = getRoleSetMenu()
+    if (role === "1"){
+      $("#rightTitle").text("Pet Service Booking Platform - Admin Panel")
+    }else if (role === "2"){
+      $("#rightTitle").text("Pet Service Booking Platform - Member Panel")
+    }else if (role === "3"){
+      $("#rightTitle").text("Pet Service Booking Platform - Merchant Panel")
+    }
+
+
+    $("#logout").click(function (){
+      $.ajax({
+        url: Glo_BaseUrl + "/admin/logout",
+        type: "get",
+        data: {
+
+        },
+        success: function (data) {
+          localStorage.removeItem("userId")
+          window.location.href = Glo_BaseUrl + "/login"
+        },
+        error: function () {
+          alert("Server error! Network error!")
+        }
+      })
+    })
+  })
+
+</script>
+</body>
+
+</html>
