@@ -219,7 +219,9 @@ private MessageDao messageDao;
         List<Product> products = this.productDao.queryAllByLimit(product);
 
         //饼图
-        Map<String, List<Product>> collect = products.stream().collect(Collectors.groupingBy(Product::getTypeName));
+        Map<String, List<Product>> collect = products.stream()
+                .filter(p -> p.getTypeName() != null)
+                .collect(Collectors.groupingBy(Product::getTypeName));
         Set<Map.Entry<String, List<Product>>> entries = collect.entrySet();
         for (Map.Entry<String, List<Product>> entry : entries) {
             String key = entry.getKey();
@@ -244,7 +246,9 @@ private MessageDao messageDao;
 
 
         List<Order> tApplies = orderDao.queryAllByLimit(tApply);
-        Map<String, List<Order>> collect2 = tApplies.stream().collect(Collectors.groupingBy(t -> Calendar.getInstance().get(Calendar.YEAR) + "-" + (t.getCreatetime().getMonth() + 1) + "-" + t.getCreatetime().getDate()));
+        Map<String, List<Order>> collect2 = tApplies.stream()
+                .filter(t -> t.getCreatetime() != null)
+                .collect(Collectors.groupingBy(t -> Calendar.getInstance().get(Calendar.YEAR) + "-" + (t.getCreatetime().getMonth() + 1) + "-" + t.getCreatetime().getDate()));
         for (Map.Entry<String, List<Order>> stringListEntry : collect2.entrySet()) {
             Map<String, Object> map3 = new HashMap<>();
             List<Order> value = stringListEntry.getValue();
@@ -259,7 +263,9 @@ private MessageDao messageDao;
 
 
         List<Message> tApplies2 = messageDao.queryAllByLimit(tApply2);
-        Map<String, List<Message>> collect3 = tApplies2.stream().collect(Collectors.groupingBy(t -> t.getStatus() ));
+        Map<String, List<Message>> collect3 = tApplies2.stream()
+                .filter(t -> t.getStatus() != null)
+                .collect(Collectors.groupingBy(t -> t.getStatus()));
         for (Map.Entry<String, List<Message>> stringListEntry : collect3.entrySet()) {
             Map<String, Object> map3 = new HashMap<>();
             List<Message> value = stringListEntry.getValue();
